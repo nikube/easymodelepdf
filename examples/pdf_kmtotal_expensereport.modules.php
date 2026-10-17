@@ -63,7 +63,8 @@ class pdf_kmtotal_expensereport extends pdf_standard_expensereport
 				// Same geometry as parent write_file(): totals box starts at bottomlasttab + 5,
 				// three 5mm rows (HT, VAT, TTC) above us. heightforinfotot=40, footer=marge_basse+12.
 				$heightforfreetext = getDolGlobalInt('MAIN_PDF_FREETEXT_HEIGHT', 5);
-				$bottomlasttab = $this->page_hauteur - 40 - $heightforfreetext - ($this->marge_basse + 12) + 1;
+				$heightforfooter = $this->marge_basse + 12 + (getDolGlobalString('MAIN_GENERATE_DOCUMENTS_SHOW_FOOT_DETAILS') ? 6 : 0);
+				$bottomlasttab = $this->page_hauteur - 40 - $heightforfreetext - $heightforfooter + 1;
 				$posy = $bottomlasttab + 5 + 5 + 5 + 5;
 				if (getDolGlobalString('MAIN_GENERATE_DOCUMENTS_WITHOUT_VAT')) {
 					$posy -= 5;
