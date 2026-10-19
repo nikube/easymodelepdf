@@ -35,7 +35,9 @@ The installed models also show up in the native document model lists
 
 `examples/pdf_kmtotal_expensereport.modules.php`: the standard expense report PDF
 with a **Total km** row (sum of mileage lines, with their amount) under the totals box.
-Drop it on the setup page as is.
+Drop it on the setup page as is. Mileage lines are the `EX_KME` fee type; if your
+dictionary uses other codes, list them in the `PDF_KMTOTAL_FEES_CODES` constant
+(comma separated).
 
 ## Requirements
 

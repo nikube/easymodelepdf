@@ -17,6 +17,8 @@
  * \ingroup expensereport
  * \brief   Standard expense report PDF plus a "Total km" row under the totals box.
  *          Example model for EasyModelePdf: drop it on the module's setup page.
+ *          Mileage lines = fee type code EX_KME, or the codes listed in the
+ *          PDF_KMTOTAL_FEES_CODES constant (comma separated).
  */
 
 require_once DOL_DOCUMENT_ROOT.'/core/modules/expensereport/doc/pdf_standard_expensereport.modules.php';
@@ -51,10 +53,12 @@ class pdf_kmtotal_expensereport extends pdf_standard_expensereport
 		global $conf;
 
 		if (empty($hidefreetext)) {
+			// Fee type codes counted as mileage (llx_c_type_fees.code), comma separated
+			$codes = array_map('trim', explode(',', getDolGlobalString('PDF_KMTOTAL_FEES_CODES', 'EX_KME')));
 			$km = 0;
 			$amount = 0;
 			foreach ($object->lines as $line) {
-				if ($line->type_fees_code == 'EX_KME') {
+				if (in_array($line->type_fees_code, $codes)) {
 					$km += (float) $line->qty;
 					$amount += (float) $line->total_ttc;
 				}
